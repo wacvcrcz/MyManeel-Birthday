@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-palette="blush">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, My Love</title>
+<meta name="claude:search" content="A romantic birthday surprise page with three realistic red roses and a sealed envelope. Tapping the envelope opens the flap, slides out a love note on lined paper and shows it full screen. Soft blush pink theme. Like a digital love letter or e-card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<style>
+:root,[data-palette="classic"]{--bg:#FBF6EF;--ink:#8C1027;--text:#3B2A2A;--env:#E9DCC9;--env2:#F3E8D8;--env3:#E2D2BC;--paper:#FFFFFF;--line:#EADFD3;--seal:#9E1530;--r1:#E0304F;--r2:#8A0A22;--r3:#5E0616}
+[data-palette="blush"]{--bg:#FCEEF0;--ink:#A8324F;--text:#4A2E36;--env:#F4C9D2;--env2:#F8DAE0;--env3:#EFBAC6;--paper:#FFFDFB;--line:#F3D6DC;--seal:#C24E6A;--r1:#F29AAF;--r2:#C24E6A;--r3:#8E2A44}
+[data-palette="midnight"]{--bg:#1E1418;--ink:#E3C477;--text:#3B2A2A;--env:#3A2429;--env2:#4A2E34;--env3:#2E1C20;--paper:#F6EBD9;--line:#E2D2B6;--seal:#C9A24A;--r1:#D3253F;--r2:#7E0E22;--r3:#4A0612}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-palette]){--bg:#1E1418;--ink:#E3C477;--env:#3A2429;--env2:#4A2E34;--env3:#2E1C20;--paper:#F6EBD9;--line:#E2D2B6;--seal:#C9A24A;color-scheme:dark}}
+:root[data-theme="dark"]:not([data-palette]){--bg:#1E1418;--ink:#E3C477;--env:#3A2429;--env2:#4A2E34;--env3:#2E1C20;--paper:#F6EBD9;--line:#E2D2B6;--seal:#C9A24A;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem 1rem;overflow:hidden;transition:background .4s}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,11vw,4rem);margin:0}
+.roses{display:flex;align-items:flex-end;gap:.5rem;height:200px}
+.roses svg{animation:sway 4s ease-in-out infinite;transform-origin:bottom center}
+.roses svg:nth-child(2){animation-delay:-1.3s}.roses svg:nth-child(3){animation-delay:-2.6s}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+.env{position:relative;width:300px;max-width:88vw;aspect-ratio:300/190;border:0;padding:0;background:none;cursor:pointer;perspective:800px}
+.env>span{position:absolute;border-radius:6px}
+.back{inset:0;background:var(--env)}
+.letter{left:6%;right:6%;top:6%;bottom:6%;background:var(--paper) repeating-linear-gradient(transparent 0 15px,var(--line) 15px 16px);transition:transform .7s .35s;z-index:1}
+.front{inset:0;background:var(--env2);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.flap{left:0;right:0;top:0;height:60%;background:var(--env3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s,z-index 0s .25s;z-index:3}
+.seal{left:50%;top:60%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%!important;background:var(--seal);z-index:4;display:grid;place-items:center;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-55%)}
+.hint{margin:0;font-style:italic;font-size:1.1rem;color:var(--ink)}
+.note{position:fixed;inset:0;display:grid;place-items:center;padding:1.5rem;background:rgba(20,10,12,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.note.show{opacity:1;pointer-events:auto}
+.paper{width:min(420px,100%);height:min(560px,80vh);background:var(--paper) repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px);background-position:0 24px;border-radius:4px;padding:28px 28px;color:var(--text);font-size:1.35rem;line-height:40px;white-space:pre-wrap;overflow:auto;transform:scale(.85) translateY(30px);transition:transform .5s;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative}
+.note.show .paper{transform:none}
+.close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:1.6rem;color:var(--text);cursor:pointer}
+.sw{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="pg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="var(--r1)"/><stop offset="1" stop-color="var(--r2)"/></radialGradient>
+<radialGradient id="ig" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="var(--r2)"/><stop offset="1" stop-color="var(--r3)"/></radialGradient>
+<symbol id="rose" viewBox="0 0 100 220">
+<path d="M50 70 C48 120 54 170 50 220" stroke="#3E6B48" stroke-width="4" fill="none"/>
+<path d="M51 130 C70 115 88 120 92 128 C80 140 62 140 51 130Z" fill="#4F7F55"/><path d="M51 130 L88 127" stroke="#2F5537" stroke-width="1" fill="none"/>
+<path d="M49 165 C30 150 12 156 8 164 C20 176 38 176 49 165Z" fill="#4F7F55"/><path d="M49 165 L12 163" stroke="#2F5537" stroke-width="1" fill="none"/>
+<path d="M38 80 L50 66 L62 80 L50 74Z" fill="#3E6B48"/>
+<g fill="url(#pg)" stroke="var(--r3)" stroke-opacity=".35"><ellipse cx="50" cy="30" rx="20" ry="26" transform="rotate(0 50 48)"/><ellipse cx="50" cy="30" rx="20" ry="26" transform="rotate(72 50 48)"/><ellipse cx="50" cy="30" rx="20" ry="26" transform="rotate(144 50 48)"/><ellipse cx="50" cy="30" rx="20" ry="26" transform="rotate(216 50 48)"/><ellipse cx="50" cy="30" rx="20" ry="26" transform="rotate(288 50 48)"/></g>
+<g fill="url(#ig)"><ellipse cx="50" cy="38" rx="14" ry="17" transform="rotate(36 50 48)"/><ellipse cx="50" cy="38" rx="14" ry="17" transform="rotate(156 50 48)"/><ellipse cx="50" cy="38" rx="14" ry="17" transform="rotate(276 50 48)"/></g>
+<circle cx="50" cy="47" r="11" fill="var(--r2)"/>
+<path d="M44 48 a6 6 0 1 1 10 4 a9 9 0 1 1 -14 -9" stroke="var(--r3)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+<h1>Happy Birthday</h1>
+<div class="roses" aria-hidden="true">
+<svg width="70" height="154" style="transform:rotate(-8deg)"><use href="#rose"/></svg>
+<svg width="90" height="198"><use href="#rose"/></svg>
+<svg width="70" height="154" style="transform:rotate(8deg)"><use href="#rose"/></svg>
+</div>
+<button class="env" id="env" aria-label="Open the envelope">
+<span class="back"></span><span class="letter"></span><span class="front"></span><span class="flap"></span>
+<span class="seal"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="var(--paper)"/></svg></span>
+</button>
+<p class="hint" id="hint">Tap the envelope</p>
+<div class="note" id="note" role="dialog" aria-label="Your note">
+<div class="paper"><button class="close" id="close" aria-label="Close note">×</button><div id="msg"></div></div>
+</div>
+<script>
+// Write your note here (use \n for new lines)
+const NOTE = "Happy birthday to My Maneel 🥳🎂🍰🎈🧁🎉💝\n\nI pray that this new chapter of your life brings you endless happiness good health and success inshallah everything you hope and you pray for and I hope your special day be filled with endless happiness and joy and unforgettable moments and stay together all time inshallah\n\nI love you Hbibi ❤️";
+const env=document.getElementById('env'),note=document.getElementById('note'),hint=document.getElementById('hint');
+document.getElementById('msg').textContent=NOTE;
+env.addEventListener('click',()=>{
+  if(env.classList.contains('open')){note.classList.add('show');return;}
+  env.classList.add('open');hint.textContent='Tap again to read';
+  setTimeout(()=>note.classList.add('show'),1300);
+});
+document.getElementById('close').addEventListener('click',e=>{e.stopPropagation();note.classList.remove('show');});
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>document.documentElement.dataset.palette=b.dataset.p));
+</script>
+</body>
+</html>
